@@ -41,7 +41,7 @@ function LandingPage() {
               </h1>
 
               <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-                A modern admin platform that predicts risky customers, estimates default probability,
+                A modern admin platform that predicts risky customers, estimates default probability
                 and measures institutional vulnerability through intelligent dashboards and explainable models.
               </p>
 
@@ -103,7 +103,7 @@ function LandingPage() {
               <ChartNoAxesCombined className="mb-4 text-cyan-400" size={28} />
               <h3 className="text-xl font-semibold text-white">Risk Intelligence</h3>
               <p className="mt-3 leading-7 text-slate-300">
-                Analyze customer data, detect risky profiles, and evaluate vulnerability across the institution.
+                Analyze customer data, detect risky profiles and evaluate vulnerability across the institution.
               </p>
             </div>
 
@@ -111,7 +111,7 @@ function LandingPage() {
               <Lock className="mb-4 text-cyan-400" size={28} />
               <h3 className="text-xl font-semibold text-white">Transparent Decisions</h3>
               <p className="mt-3 leading-7 text-slate-300">
-                Support lending decisions with interpretable outputs, clear risk levels, and meaningful explanations.
+                Support lending decisions with interpretable outputs, clear risk levels and meaningful explanations.
               </p>
             </div>
           </div>

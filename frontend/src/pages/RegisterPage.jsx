@@ -1,59 +1,84 @@
-import { Link } from 'react-router-dom'
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import API from "../api/client";
+import { useAuth } from "../context/AuthContext";
 
 function RegisterPage() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const [form, setForm] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const res = await API.post("/auth/register", form);
+
+      login(res.data.access_token);
+
+      navigate("/dashboard");
+    } catch (err) {
+      alert(err.response?.data?.detail || "Registration failed");
+    }
+  };
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6">
       <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/5 p-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-semibold text-white">Create Admin Account</h1>
-          <p className="mt-2 text-slate-400">Set up secure access for the platform.</p>
-        </div>
+        <h1 className="text-3xl font-semibold text-white mb-6">
+          Create Admin Account
+        </h1>
 
-        <form className="space-y-5">
-          <div>
-            <label className="mb-2 block text-sm text-slate-300">Username</label>
-            <input
-              type="text"
-              className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
-              placeholder="Enter your username"
-            />
-          </div>
+        <form className="space-y-5" onSubmit={handleSubmit}>
+          <input
+            name="username"
+            onChange={handleChange}
+            placeholder="Username"
+            className="w-full rounded-2xl px-4 py-3 bg-slate-900 text-white"
+          />
 
-          <div>
-            <label className="mb-2 block text-sm text-slate-300">Email</label>
-            <input
-              type="email"
-              className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
-              placeholder="Enter your email"
-            />
-          </div>
+          <input
+            name="email"
+            type="email"
+            onChange={handleChange}
+            placeholder="Email"
+            className="w-full rounded-2xl px-4 py-3 bg-slate-900 text-white"
+          />
 
-          <div>
-            <label className="mb-2 block text-sm text-slate-300">Password</label>
-            <input
-              type="password"
-              className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
-              placeholder="Create a password"
-            />
-          </div>
+          <input
+            name="password"
+            type="password"
+            onChange={handleChange}
+            placeholder="Password"
+            className="w-full rounded-2xl px-4 py-3 bg-slate-900 text-white"
+          />
 
-          <button
-            type="submit"
-            className="w-full rounded-2xl bg-cyan-500 px-4 py-3 font-medium text-slate-950 transition hover:bg-cyan-400"
-          >
+          <button className="w-full bg-cyan-500 py-3 rounded-2xl text-black">
             Register
           </button>
         </form>
 
-        <p className="mt-6 text-sm text-slate-400">
-          Already have an account?{' '}
-          <Link to="/login" className="text-cyan-400 hover:text-cyan-300">
+        <p className="mt-4 text-sm text-slate-400">
+          Already have an account?{" "}
+          <Link to="/login" className="text-cyan-400">
             Login
           </Link>
         </p>
       </div>
     </div>
-  )
+  );
 }
 
-export default RegisterPage
+export default RegisterPage;
