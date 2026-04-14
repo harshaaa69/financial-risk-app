@@ -28,6 +28,8 @@ function LoginPage() {
       login(res.data.access_token);
       localStorage.setItem("admin_email", res.data.email);
       localStorage.setItem("admin_username", res.data.username);
+      localStorage.setItem("bank_name", res.data.bank_name);
+      localStorage.setItem("branch_name", res.data.branch_name);
 
       navigate("/dashboard");
     } catch (error) {
@@ -36,7 +38,7 @@ function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6">
+    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-10">
       <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/5 p-8">
         <h1 className="mb-6 text-3xl font-semibold text-white">Admin Login</h1>
 
@@ -61,12 +63,14 @@ function LoginPage() {
           </button>
         </form>
 
-        <p className="mt-4 text-sm text-slate-400">
-          No account?{" "}
+        <div className="mt-4 flex items-center justify-between text-sm">
           <Link to="/register" className="text-cyan-400">
             Register
           </Link>
-        </p>
+          <Link to="/forgot-password" className="text-slate-400 hover:text-cyan-400">
+            Forgot password?
+          </Link>
+        </div>
       </div>
     </div>
   );

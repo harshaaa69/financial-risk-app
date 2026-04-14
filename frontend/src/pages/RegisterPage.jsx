@@ -11,6 +11,8 @@ function RegisterPage() {
     username: "",
     email: "",
     password: "",
+    bank_name: "",
+    branch_name: "",
   });
 
   const handleChange = (e) => {
@@ -29,6 +31,8 @@ function RegisterPage() {
       login(res.data.access_token);
       localStorage.setItem("admin_email", res.data.email);
       localStorage.setItem("admin_username", res.data.username);
+      localStorage.setItem("bank_name", res.data.bank_name);
+      localStorage.setItem("branch_name", res.data.branch_name);
 
       navigate("/dashboard");
     } catch (error) {
@@ -37,8 +41,8 @@ function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6">
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/5 p-8">
+    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-10">
+      <div className="w-full max-w-lg rounded-3xl border border-white/10 bg-white/5 p-8">
         <h1 className="mb-6 text-3xl font-semibold text-white">Create Admin Account</h1>
 
         <form className="space-y-5" onSubmit={handleSubmit}>
@@ -62,6 +66,20 @@ function RegisterPage() {
             type="password"
             onChange={handleChange}
             placeholder="Password"
+            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white outline-none"
+          />
+
+          <input
+            name="bank_name"
+            onChange={handleChange}
+            placeholder="Bank Name"
+            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white outline-none"
+          />
+
+          <input
+            name="branch_name"
+            onChange={handleChange}
+            placeholder="Branch Name"
             className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white outline-none"
           />
 
