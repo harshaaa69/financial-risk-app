@@ -5,6 +5,7 @@ import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage";
+import PredictPage from "./pages/PredictPage";
 
 function App() {
   const { token } = useAuth();
@@ -18,6 +19,11 @@ function App() {
       <Route
         path="/dashboard"
         element={token ? <DashboardPage /> : <Navigate to="/login" />}
+      />
+
+      <Route
+        path="/predict"
+        element={token ? <PredictPage /> : <Navigate to="/login" />}
       />
 
       <Route path="*" element={<Navigate to="/" />} />
