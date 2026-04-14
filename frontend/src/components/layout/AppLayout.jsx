@@ -1,4 +1,11 @@
-import { BarChart3, LayoutDashboard, LogOut, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  BarChart3,
+  LayoutDashboard,
+  LogOut,
+  ShieldCheck,
+  Sparkles,
+  UserCircle2,
+} from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
@@ -8,6 +15,7 @@ function AppLayout({ title, subtitle, children }) {
   const { logout, token } = useAuth();
 
   const adminEmail = localStorage.getItem("admin_email") || "admin@risksystem.com";
+  const adminUsername = localStorage.getItem("admin_username") || "Admin";
 
   const navItems = [
     {
@@ -30,6 +38,7 @@ function AppLayout({ title, subtitle, children }) {
   const handleLogout = () => {
     logout();
     localStorage.removeItem("admin_email");
+    localStorage.removeItem("admin_username");
     navigate("/login");
   };
 
@@ -53,7 +62,34 @@ function AppLayout({ title, subtitle, children }) {
             </div>
           </div>
 
-          <div className="flex-1 px-4 py-6">
+          <div className="px-4 py-5">
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-4">
+              <div className="flex items-center gap-3">
+                <div className="rounded-2xl bg-cyan-500/15 p-3 text-cyan-400">
+                  <UserCircle2 size={22} />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-white">
+                    {adminUsername}
+                  </p>
+                  <p className="truncate text-xs text-slate-400">
+                    {adminEmail}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 rounded-2xl bg-slate-900/70 px-3 py-3">
+                <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+                  Access Level
+                </p>
+                <p className="mt-1 text-sm font-medium text-cyan-400">
+                  Authorized Admin
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex-1 px-4 py-2">
             <nav className="space-y-2">
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -78,44 +114,48 @@ function AppLayout({ title, subtitle, children }) {
           </div>
 
           <div className="border-t border-white/10 p-4">
-            <div className="rounded-3xl bg-white/5 p-4">
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
-                Logged in as
-              </p>
-              <p className="mt-2 truncate text-sm font-medium text-white">
-                {adminEmail}
-              </p>
-
-              <button
-                onClick={handleLogout}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-red-500 px-4 py-3 text-sm font-medium text-white transition hover:bg-red-400"
-              >
-                <LogOut size={16} />
-                Logout
-              </button>
-            </div>
+            <button
+              onClick={handleLogout}
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-red-500 px-4 py-3 text-sm font-medium text-white transition hover:bg-red-400"
+            >
+              <LogOut size={16} />
+              Logout
+            </button>
           </div>
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="border-b border-white/10 bg-slate-950/80 backdrop-blur">
             <div className="flex flex-col gap-5 px-6 py-6 lg:px-10">
-              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <p className="text-sm text-cyan-400">Secure Financial Intelligence Workspace</p>
-                  <h2 className="mt-1 text-3xl font-semibold text-white">{title}</h2>
+                  <p className="text-sm text-cyan-400">
+                    Secure Financial Intelligence Workspace
+                  </p>
+                  <h2 className="mt-1 text-3xl font-semibold text-white">
+                    {title}
+                  </h2>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
                     {subtitle}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-right">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
                     <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                      Session
+                      Logged In User
                     </p>
                     <p className="mt-1 text-sm font-medium text-white">
-                      {token ? "Authenticated Admin" : "Guest"}
+                      {adminUsername}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                    <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+                      Session Status
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-white">
+                      {token ? "Authenticated" : "Inactive"}
                     </p>
                   </div>
                 </div>
@@ -123,9 +163,7 @@ function AppLayout({ title, subtitle, children }) {
             </div>
           </header>
 
-          <main className="flex-1 px-6 py-8 lg:px-10">
-            {children}
-          </main>
+          <main className="flex-1 px-6 py-8 lg:px-10">{children}</main>
         </div>
       </div>
     </div>

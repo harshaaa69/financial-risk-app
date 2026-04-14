@@ -25,8 +25,11 @@ function RegisterPage() {
 
     try {
       const res = await API.post("/auth/register", form);
+
       login(res.data.access_token);
       localStorage.setItem("admin_email", res.data.email);
+      localStorage.setItem("admin_username", res.data.username);
+
       navigate("/dashboard");
     } catch (error) {
       alert(error.response?.data?.detail || "Registration failed");
@@ -43,7 +46,7 @@ function RegisterPage() {
             name="username"
             onChange={handleChange}
             placeholder="Username"
-            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white"
+            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white outline-none"
           />
 
           <input
@@ -51,7 +54,7 @@ function RegisterPage() {
             type="email"
             onChange={handleChange}
             placeholder="Email"
-            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white"
+            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white outline-none"
           />
 
           <input
@@ -59,10 +62,10 @@ function RegisterPage() {
             type="password"
             onChange={handleChange}
             placeholder="Password"
-            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white"
+            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white outline-none"
           />
 
-          <button className="w-full rounded-2xl bg-cyan-500 py-3 text-black">
+          <button className="w-full rounded-2xl bg-cyan-500 py-3 font-medium text-black">
             Register
           </button>
         </form>

@@ -1,27 +1,36 @@
-import { Activity, AlertTriangle, BadgeDollarSign, BarChart3, ShieldAlert, Users } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  BadgeDollarSign,
+  BarChart3,
+  ShieldAlert,
+  UserCheck,
+  Users,
+} from "lucide-react";
 import AppLayout from "../components/layout/AppLayout";
 
 function DashboardPage() {
   const adminEmail = localStorage.getItem("admin_email") || "admin@risksystem.com";
+  const adminUsername = localStorage.getItem("admin_username") || "Admin";
 
   const statCards = [
     {
       label: "Total Customers Analysed",
       value: "1,284",
       icon: Users,
-      note: "Active portfolio records",
+      note: "Records inside current workspace",
     },
     {
       label: "High Risk Profiles",
       value: "318",
       icon: ShieldAlert,
-      note: "Require immediate review",
+      note: "Applications needing review",
     },
     {
       label: "Average Default Probability",
       value: "42%",
       icon: Activity,
-      note: "Across recent assessments",
+      note: "Observed across recent runs",
     },
     {
       label: "Institution Vulnerability",
@@ -31,10 +40,25 @@ function DashboardPage() {
     },
   ];
 
-  const riskData = [
-    { label: "Low Risk", value: 46, color: "bg-emerald-400" },
-    { label: "Medium Risk", value: 29, color: "bg-amber-400" },
-    { label: "High Risk", value: 25, color: "bg-red-400" },
+  const quickStats = [
+    {
+      title: "Admin Name",
+      value: adminUsername,
+      icon: UserCheck,
+      valueClass: "text-2xl",
+    },
+    {
+      title: "Admin Email",
+      value: adminEmail,
+      icon: BadgeDollarSign,
+      valueClass: "text-base leading-7 break-all",
+    },
+    {
+      title: "Workspace Status",
+      value: "Active",
+      icon: BarChart3,
+      valueClass: "text-2xl",
+    },
   ];
 
   const recentPredictions = [
@@ -44,43 +68,74 @@ function DashboardPage() {
     { customer: "CUST-1045", level: "High", probability: "0.82", decision: "Reject / review" },
   ];
 
+  const riskDistribution = [
+    { label: "Low Risk", value: 46, color: "bg-emerald-400" },
+    { label: "Medium Risk", value: 29, color: "bg-amber-400" },
+    { label: "High Risk", value: 25, color: "bg-red-400" },
+  ];
+
   return (
     <AppLayout
-      title="Admin Control Dashboard"
-      subtitle="Monitor institution health, review risk indicators, and track recent financial risk predictions from one central workspace."
+      title={`Welcome back, ${adminUsername}`}
+      subtitle="This dashboard gives you a complete admin-side view of customer risk concentration, model activity, and institutional vulnerability exposure."
     >
-      <section className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
+      <section className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
         <div className="rounded-[28px] border border-white/10 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/30 p-8">
-          <p className="text-sm uppercase tracking-[0.24em] text-cyan-400">Welcome back</p>
-          <h3 className="mt-3 text-3xl font-semibold text-white">{adminEmail}</h3>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">
-            This workspace gives you a live overview of risk concentration, model activity, and current institutional vulnerability. Use the dashboard to move into prediction and analytics workflows faster.
+          <p className="text-sm uppercase tracking-[0.24em] text-cyan-400">
+            Admin Workspace
+          </p>
+
+          <h3 className="mt-3 text-3xl font-semibold text-white">
+            {adminUsername}
+          </h3>
+
+          <p className="mt-2 text-sm text-slate-400 break-all">{adminEmail}</p>
+
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-400">
+            Use this workspace to monitor model-driven financial risk assessment, check current portfolio health, and review how the institution is exposed across low, medium, and high-risk categories.
           </p>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
-              <p className="text-sm text-slate-400">Model Status</p>
-              <p className="mt-2 text-2xl font-semibold text-white">Active</p>
-            </div>
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
-              <p className="text-sm text-slate-400">Prediction Engine</p>
-              <p className="mt-2 text-2xl font-semibold text-white">Ready</p>
-            </div>
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
-              <p className="text-sm text-slate-400">Review Priority</p>
-              <p className="mt-2 text-2xl font-semibold text-red-400">Elevated</p>
-            </div>
+            {quickStats.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-3xl border border-white/10 bg-white/5 p-5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-sm text-slate-400">{item.title}</p>
+                    </div>
+                    <div className="rounded-2xl bg-cyan-500/10 p-2 text-cyan-400">
+                      <Icon size={18} />
+                    </div>
+                  </div>
+
+                  <div className="mt-5 min-h-[76px]">
+                    <p className={`font-semibold text-white ${item.valueClass}`}>
+                      {item.value}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
         <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
           <div className="flex items-center gap-3">
             <div className="rounded-2xl bg-cyan-500/15 p-3 text-cyan-400">
-              <BadgeDollarSign size={22} />
+              <AlertTriangle size={22} />
             </div>
             <div>
-              <p className="text-sm uppercase tracking-[0.2em] text-slate-500">Institution Score</p>
-              <h3 className="text-xl font-semibold text-white">Vulnerability Meter</h3>
+              <p className="text-sm uppercase tracking-[0.2em] text-slate-500">
+                Exposure Index
+              </p>
+              <h3 className="text-xl font-semibold text-white">
+                Vulnerability Meter
+              </h3>
             </div>
           </div>
 
@@ -95,7 +150,7 @@ function DashboardPage() {
           </div>
 
           <p className="mt-6 text-center text-sm leading-6 text-slate-400">
-            Current vulnerability suggests a significant concentration of medium and high-risk customer profiles within the observed sample.
+            The current score suggests meaningful institutional exposure driven by a visible concentration of medium and high-risk customer segments.
           </p>
         </div>
       </section>
@@ -133,13 +188,13 @@ function DashboardPage() {
             <div>
               <h3 className="text-xl font-semibold text-white">Risk Distribution</h3>
               <p className="mt-1 text-sm text-slate-400">
-                Share of customer profiles across low, medium, and high-risk categories.
+                Segment-wise spread across low, medium, and high-risk profiles.
               </p>
             </div>
           </div>
 
           <div className="mt-8 space-y-6">
-            {riskData.map((item) => (
+            {riskDistribution.map((item) => (
               <div key={item.label}>
                 <div className="mb-2 flex items-center justify-between text-sm">
                   <span className="text-slate-300">{item.label}</span>
@@ -156,19 +211,15 @@ function DashboardPage() {
           </div>
 
           <p className="mt-8 text-sm leading-6 text-slate-400">
-            This view helps admins quickly understand how much of the institution’s exposure is concentrated in safer versus riskier segments.
+            This section helps the admin quickly assess whether the current customer portfolio is still dominated by manageable profiles or drifting toward unsafe exposure.
           </p>
         </div>
 
         <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h3 className="text-xl font-semibold text-white">Recent Prediction Activity</h3>
-              <p className="mt-1 text-sm text-slate-400">
-                Latest model outputs and suggested decision direction.
-              </p>
-            </div>
-          </div>
+          <h3 className="text-xl font-semibold text-white">Recent Prediction Activity</h3>
+          <p className="mt-1 text-sm text-slate-400">
+            Recent system outputs with basic decision direction.
+          </p>
 
           <div className="mt-6 overflow-hidden rounded-3xl border border-white/10">
             <table className="w-full text-left">
@@ -206,7 +257,7 @@ function DashboardPage() {
           </div>
 
           <p className="mt-6 text-sm leading-6 text-slate-400">
-            These recent outcomes help review how the system is classifying customer applications and whether more manual validation is needed for borderline cases.
+            These outputs represent the most recent evaluated profiles and help the admin spot whether the model is flagging more borderline or extreme cases.
           </p>
         </div>
       </section>
