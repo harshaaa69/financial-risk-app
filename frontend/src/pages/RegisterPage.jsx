@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
@@ -25,28 +25,25 @@ function RegisterPage() {
 
     try {
       const res = await API.post("/auth/register", form);
-
       login(res.data.access_token);
-
+      localStorage.setItem("admin_email", res.data.email);
       navigate("/dashboard");
-    } catch (err) {
-      alert(err.response?.data?.detail || "Registration failed");
+    } catch (error) {
+      alert(error.response?.data?.detail || "Registration failed");
     }
   };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6">
       <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/5 p-8">
-        <h1 className="text-3xl font-semibold text-white mb-6">
-          Create Admin Account
-        </h1>
+        <h1 className="mb-6 text-3xl font-semibold text-white">Create Admin Account</h1>
 
         <form className="space-y-5" onSubmit={handleSubmit}>
           <input
             name="username"
             onChange={handleChange}
             placeholder="Username"
-            className="w-full rounded-2xl px-4 py-3 bg-slate-900 text-white"
+            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white"
           />
 
           <input
@@ -54,7 +51,7 @@ function RegisterPage() {
             type="email"
             onChange={handleChange}
             placeholder="Email"
-            className="w-full rounded-2xl px-4 py-3 bg-slate-900 text-white"
+            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white"
           />
 
           <input
@@ -62,10 +59,10 @@ function RegisterPage() {
             type="password"
             onChange={handleChange}
             placeholder="Password"
-            className="w-full rounded-2xl px-4 py-3 bg-slate-900 text-white"
+            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white"
           />
 
-          <button className="w-full bg-cyan-500 py-3 rounded-2xl text-black">
+          <button className="w-full rounded-2xl bg-cyan-500 py-3 text-black">
             Register
           </button>
         </form>
