@@ -42,6 +42,3 @@ htmlcov/
 
 # Migrations 
 alembic/versions/
-
-# Uploaded files 
-uploads/

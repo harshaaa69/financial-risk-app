@@ -9,6 +9,7 @@ import PredictPage from "./pages/PredictPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import ProfilePage from "./pages/ProfilePage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import FeedbackPage from "./pages/FeedbackPage";
 
 function App() {
   const { token } = useAuth();
@@ -31,6 +32,10 @@ function App() {
       <Route
         path="/analytics"
         element={token ? <AnalyticsPage /> : <Navigate to="/login" replace />}
+      />
+      <Route
+        path="/feedback"
+        element={token ? <FeedbackPage /> : <Navigate to="/login" replace />}
       />
       <Route
         path="/profile"
