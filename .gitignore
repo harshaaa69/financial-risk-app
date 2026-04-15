@@ -42,3 +42,10 @@ htmlcov/
 
 # Migrations 
 alembic/versions/
+
+# Node modules (Frontend)
+frontend/node_modules/
+
+# Build files
+frontend/dist/
+frontend/.vite/
