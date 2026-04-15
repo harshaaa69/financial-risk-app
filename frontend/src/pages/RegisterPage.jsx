@@ -34,7 +34,7 @@ function RegisterPage() {
       localStorage.setItem("bank_name", res.data.bank_name);
       localStorage.setItem("branch_name", res.data.branch_name);
 
-      navigate("/dashboard");
+      navigate("/upload-dataset");
     } catch (error) {
       alert(error.response?.data?.detail || "Registration failed");
     }

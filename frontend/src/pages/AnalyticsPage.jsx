@@ -1,70 +1,288 @@
+import { useEffect, useMemo, useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import API from "../api/client";
 
 function AnalyticsPage() {
-  const featureData = [
-    { name: "Income", value: 37 },
-    { name: "Age", value: 29 },
-    { name: "Credit Score", value: 28 },
-    { name: "Loan", value: 6 },
-  ];
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const monthlyData = [
-    { month: "Jan", value: 34 },
-    { month: "Feb", value: 41 },
-    { month: "Mar", value: 39 },
-    { month: "Apr", value: 52 },
-    { month: "May", value: 48 },
-    { month: "Jun", value: 61 },
-  ];
+  useEffect(() => {
+    const fetchAnalytics = async () => {
+      try {
+        const res = await API.get("/analytics/summary");
+        setData(res.data);
+      } catch (error) {
+        console.log(error);
+        setData(null);
+      }
+      setLoading(false);
+    };
+
+    fetchAnalytics();
+  }, []);
+
+  const analytics = useMemo(() => {
+    if (!data) return null;
+
+    const total = data.total_customers || 0;
+    const high = data.risk_distribution?.high || 0;
+    const medium = data.risk_distribution?.medium || 0;
+    const low = data.risk_distribution?.low || 0;
+
+    const highPercent = total > 0 ? Math.round((high / total) * 100) : 0;
+    const mediumPercent = total > 0 ? Math.round((medium / total) * 100) : 0;
+    const lowPercent = total > 0 ? Math.round((low / total) * 100) : 0;
+
+    const exposureScore = highPercent;
+    const safeProfiles = low;
+    const riskyProfiles = high + medium;
+    const safePercent = total > 0 ? Math.round((safeProfiles / total) * 100) : 0;
+    const riskyPercent = total > 0 ? Math.round((riskyProfiles / total) * 100) : 0;
+
+    const benchmarkIncome = 75000;
+    const benchmarkCredit = 750;
+
+    const incomeBenchmarkPercent = Math.min(
+      100,
+      Math.round((data.avg_income / benchmarkIncome) * 100)
+    );
+
+    const creditBenchmarkPercent = Math.min(
+      100,
+      Math.round((data.avg_credit_score / benchmarkCredit) * 100)
+    );
+
+    const customerMixBars = [
+      {
+        label: "Low Risk",
+        count: low,
+        percent: lowPercent,
+        color: "bg-emerald-400",
+      },
+      {
+        label: "Medium Risk",
+        count: medium,
+        percent: mediumPercent,
+        color: "bg-amber-400",
+      },
+      {
+        label: "High Risk",
+        count: high,
+        percent: highPercent,
+        color: "bg-rose-400",
+      },
+    ];
+
+    const comparisonBars = [
+      {
+        label: "Safe Profiles",
+        value: safePercent,
+        subValue: `${safeProfiles} customers`,
+        color: "bg-cyan-400",
+      },
+      {
+        label: "Risky Profiles",
+        value: riskyPercent,
+        subValue: `${riskyProfiles} customers`,
+        color: "bg-fuchsia-400",
+      },
+    ];
+
+    const performanceBars = [
+      {
+        label: "Income Strength",
+        value: incomeBenchmarkPercent,
+        raw: `₹${data.avg_income}`,
+        color: "bg-sky-400",
+      },
+      {
+        label: "Credit Strength",
+        value: creditBenchmarkPercent,
+        raw: `${data.avg_credit_score}`,
+        color: "bg-violet-400",
+      },
+      {
+        label: "Risk Exposure",
+        value: exposureScore,
+        raw: `${exposureScore}%`,
+        color: "bg-rose-400",
+      },
+    ];
+
+    return {
+      total,
+      high,
+      medium,
+      low,
+      highPercent,
+      mediumPercent,
+      lowPercent,
+      exposureScore,
+      safeProfiles,
+      riskyProfiles,
+      safePercent,
+      riskyPercent,
+      incomeBenchmarkPercent,
+      creditBenchmarkPercent,
+      customerMixBars,
+      comparisonBars,
+      performanceBars,
+    };
+  }, [data]);
+
+  if (loading) {
+    return (
+      <AppLayout title="Analytics" subtitle="Loading analytics...">
+        <div className="rounded-[28px] border border-white/10 bg-white/5 p-8 text-slate-300">
+          Fetching data...
+        </div>
+      </AppLayout>
+    );
+  }
+
+  if (!data || !analytics) {
+    return (
+      <AppLayout
+        title="Analytics"
+        subtitle="No dataset found for this user"
+      >
+        <div className="rounded-[28px] border border-white/10 bg-white/5 p-8 text-slate-300">
+          Please upload a dataset to view analytics.
+        </div>
+      </AppLayout>
+    );
+  }
 
   return (
     <AppLayout
-      title="Analytics and Insights"
-      subtitle="Explore portfolio-level patterns, feature contributions, and model-driven observations across the institution."
+      title="Analytics"
+      subtitle="Deep insights based on uploaded dataset"
     >
       <section className="grid gap-6 md:grid-cols-3">
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-6">
-          <p className="text-sm text-slate-400">Total Profiles</p>
-          <p className="mt-3 text-4xl font-semibold text-white">1,284</p>
-          <p className="mt-2 text-sm text-slate-500">
-            Total customer records currently considered in the analytics workspace.
+        <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
+          <p className="text-sm text-slate-400">Total Customers</p>
+          <p className="mt-4 text-4xl font-semibold text-white">
+            {data.total_customers}
+          </p>
+          <p className="mt-3 text-sm text-slate-500">
+            Total records available in this admin workspace
           </p>
         </div>
 
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-6">
-          <p className="text-sm text-slate-400">High-Risk Segment</p>
-          <p className="mt-3 text-4xl font-semibold text-red-400">318</p>
-          <p className="mt-2 text-sm text-slate-500">
-            Customers needing closer investigation or stricter approval handling.
+        <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
+          <p className="text-sm text-slate-400">Average Income</p>
+          <p className="mt-4 text-4xl font-semibold text-white">
+            ₹{data.avg_income}
+          </p>
+          <p className="mt-3 text-sm text-slate-500">
+            Mean income observed from uploaded customer data
           </p>
         </div>
 
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-6">
-          <p className="text-sm text-slate-400">Average Probability</p>
-          <p className="mt-3 text-4xl font-semibold text-cyan-400">42%</p>
-          <p className="mt-2 text-sm text-slate-500">
-            Average estimated default probability based on recent model runs.
+        <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
+          <p className="text-sm text-slate-400">Average Credit Score</p>
+          <p className="mt-4 text-4xl font-semibold text-white">
+            {data.avg_credit_score}
+          </p>
+          <p className="mt-3 text-sm text-slate-500">
+            Average credit health across the current dataset
           </p>
         </div>
       </section>
 
-      <section className="mt-8 grid gap-6 xl:grid-cols-[1fr_1fr]">
+      <section className="mt-8 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
-          <h3 className="text-2xl font-semibold text-white">Feature Contribution Overview</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-400">
-            This section shows which customer variables carry the strongest influence in model prediction patterns.
-          </p>
+          <h3 className="text-2xl font-semibold text-white">Risk Distribution</h3>
 
-          <div className="mt-8 space-y-5">
-            {featureData.map((item) => (
-              <div key={item.name}>
-                <div className="mb-2 flex items-center justify-between text-sm">
-                  <span className="text-slate-300">{item.name}</span>
-                  <span className="text-white">{item.value}%</span>
+          <div className="mt-8 space-y-8">
+            {analytics.customerMixBars.map((item) => (
+              <div key={item.label}>
+                <div className="mb-3 flex items-center justify-between">
+                  <div>
+                    <p className="text-lg font-medium text-white">{item.label}</p>
+                    <p className="text-sm text-slate-500">{item.count} customers</p>
+                  </div>
+                  <p className="text-lg font-semibold text-white">{item.percent}%</p>
                 </div>
+
+                <div className="h-5 rounded-full bg-slate-800">
+                  <div
+                    className={`${item.color} h-5 rounded-full`}
+                    style={{ width: `${item.percent}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-8 text-sm leading-7 text-slate-400">
+            This section helps identify how risk is distributed across the current dataset uploaded by the admin.
+          </p>
+        </div>
+
+        <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
+          <h3 className="text-2xl font-semibold text-white">Exposure Summary</h3>
+
+          <div className="mt-8 flex items-center justify-center">
+            <div className="relative flex h-60 w-60 items-center justify-center rounded-full border-[18px] border-cyan-500/25">
+              <div className="absolute inset-5 rounded-full border-[14px] border-rose-400/35" />
+              <div className="text-center">
+                <p className="text-5xl font-semibold text-white">
+                  {analytics.exposureScore}%
+                </p>
+                <p className="mt-2 text-base text-slate-400">
+                  {analytics.exposureScore >= 60
+                    ? "High Exposure"
+                    : analytics.exposureScore >= 30
+                    ? "Moderate Exposure"
+                    : "Low Exposure"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-5">
+              <p className="text-sm text-slate-400">Safe Profiles</p>
+              <p className="mt-2 text-3xl font-semibold text-white">
+                {analytics.safeProfiles}
+              </p>
+              <p className="mt-2 text-sm text-slate-500">
+                {analytics.safePercent}% of total customers
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-5">
+              <p className="text-sm text-slate-400">Risky Profiles</p>
+              <p className="mt-2 text-3xl font-semibold text-white">
+                {analytics.riskyProfiles}
+              </p>
+              <p className="mt-2 text-sm text-slate-500">
+                {analytics.riskyPercent}% of total customers
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-8 grid gap-6 xl:grid-cols-2">
+        <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
+          <h3 className="text-2xl font-semibold text-white">Portfolio Comparison</h3>
+
+          <div className="mt-8 space-y-8">
+            {analytics.comparisonBars.map((item) => (
+              <div key={item.label}>
+                <div className="mb-3 flex items-center justify-between">
+                  <div>
+                    <p className="text-lg font-medium text-white">{item.label}</p>
+                    <p className="text-sm text-slate-500">{item.subValue}</p>
+                  </div>
+                  <p className="text-lg font-semibold text-white">{item.value}%</p>
+                </div>
+
                 <div className="h-4 rounded-full bg-slate-800">
                   <div
-                    className="h-4 rounded-full bg-cyan-400"
+                    className={`${item.color} h-4 rounded-full`}
                     style={{ width: `${item.value}%` }}
                   />
                 </div>
@@ -72,57 +290,76 @@ function AnalyticsPage() {
             ))}
           </div>
 
-          <p className="mt-8 text-sm leading-6 text-slate-400">
-            Income and age appear to have the strongest relative importance in this model snapshot, with credit score also contributing strongly to risk separation.
+          <p className="mt-8 text-sm leading-7 text-slate-400">
+            This bar comparison quickly shows whether the current portfolio is more stable or more exposed.
           </p>
         </div>
 
         <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
-          <h3 className="text-2xl font-semibold text-white">Monthly Risk Trend</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-400">
-            A simple trend representation of how estimated institution exposure changes over time.
-          </p>
+          <h3 className="text-2xl font-semibold text-white">Performance Indicators</h3>
 
-          <div className="mt-10 flex h-64 items-end gap-4">
-            {monthlyData.map((item) => (
-              <div key={item.month} className="flex flex-1 flex-col items-center justify-end gap-3">
-                <div
-                  className="w-full rounded-t-2xl bg-cyan-400"
-                  style={{ height: `${item.value * 2}px` }}
-                />
-                <div className="text-xs text-slate-400">{item.month}</div>
+          <div className="mt-8 space-y-8">
+            {analytics.performanceBars.map((item) => (
+              <div key={item.label}>
+                <div className="mb-3 flex items-center justify-between">
+                  <div>
+                    <p className="text-lg font-medium text-white">{item.label}</p>
+                    <p className="text-sm text-slate-500">{item.raw}</p>
+                  </div>
+                  <p className="text-lg font-semibold text-white">{item.value}%</p>
+                </div>
+
+                <div className="h-4 rounded-full bg-slate-800">
+                  <div
+                    className={`${item.color} h-4 rounded-full`}
+                    style={{ width: `${item.value}%` }}
+                  />
+                </div>
               </div>
             ))}
           </div>
 
-          <p className="mt-8 text-sm leading-6 text-slate-400">
-            The chart indicates an upward drift in exposure, which may signal a growing concentration of medium and high-risk applicants over the observed period.
+          <p className="mt-8 text-sm leading-7 text-slate-400">
+            These indicators compare income strength, credit quality, and current exposure level using simple visual measures.
           </p>
         </div>
       </section>
 
       <section className="mt-8 rounded-[28px] border border-white/10 bg-white/5 p-8">
-        <h3 className="text-2xl font-semibold text-white">Interpretation Notes</h3>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-5">
-            <h4 className="text-lg font-medium text-white">Low Risk Zone</h4>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
-              Profiles in this group generally combine stronger income strength, lower debt load, and healthier repayment indicators.
-            </p>
+        <h3 className="text-2xl font-semibold text-white">Risk Count Breakdown</h3>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-6">
+            <p className="text-sm text-slate-400">Low Risk Customers</p>
+            <p className="mt-3 text-4xl font-semibold text-white">{analytics.low}</p>
+            <div className="mt-4 h-3 rounded-full bg-slate-800">
+              <div
+                className="h-3 rounded-full bg-emerald-400"
+                style={{ width: `${analytics.lowPercent}%` }}
+              />
+            </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-5">
-            <h4 className="text-lg font-medium text-white">Medium Risk Zone</h4>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
-              These cases may still be viable, but they benefit from manual checks because the model detects mixed or borderline signals.
-            </p>
+          <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-6">
+            <p className="text-sm text-slate-400">Medium Risk Customers</p>
+            <p className="mt-3 text-4xl font-semibold text-white">{analytics.medium}</p>
+            <div className="mt-4 h-3 rounded-full bg-slate-800">
+              <div
+                className="h-3 rounded-full bg-amber-400"
+                style={{ width: `${analytics.mediumPercent}%` }}
+              />
+            </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-5">
-            <h4 className="text-lg font-medium text-white">High Risk Zone</h4>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
-              This group is more heavily associated with default-like historical patterns and may significantly increase overall institutional vulnerability.
-            </p>
+          <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-6">
+            <p className="text-sm text-slate-400">High Risk Customers</p>
+            <p className="mt-3 text-4xl font-semibold text-white">{analytics.high}</p>
+            <div className="mt-4 h-3 rounded-full bg-slate-800">
+              <div
+                className="h-3 rounded-full bg-rose-400"
+                style={{ width: `${analytics.highPercent}%` }}
+              />
+            </div>
           </div>
         </div>
       </section>

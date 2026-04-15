@@ -5,10 +5,10 @@ const API = axios.create({
 });
 
 API.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
+  const email = localStorage.getItem("admin_email");
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  if (email) {
+    config.headers["x-user-email"] = email;
   }
 
   return config;

@@ -31,7 +31,17 @@ function LoginPage() {
       localStorage.setItem("bank_name", res.data.bank_name);
       localStorage.setItem("branch_name", res.data.branch_name);
 
-      navigate("/dashboard");
+      const statusRes = await API.get("/upload/dataset-status", {
+        headers: {
+          "x-user-email": res.data.email,
+        },
+      });
+
+      if (statusRes.data.dataset_available) {
+        navigate("/dashboard");
+      } else {
+        navigate("/upload-dataset");
+      }
     } catch (error) {
       alert(error.response?.data?.detail || "Invalid credentials");
     }
@@ -88,7 +98,7 @@ function LoginPage() {
           </form>
 
           <p className="mt-6 text-sm text-slate-400">
-            Don't have an account?{" "}
+            Don&apos;t have an account?{" "}
             <Link to="/register" className="text-cyan-400 hover:underline">
               Register
             </Link>

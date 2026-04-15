@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
-
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
@@ -10,6 +9,7 @@ import AnalyticsPage from "./pages/AnalyticsPage";
 import ProfilePage from "./pages/ProfilePage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import FeedbackPage from "./pages/FeedbackPage";
+import UploadDatasetPage from "./pages/UploadDatasetPage";
 
 function App() {
   const { token } = useAuth();
@@ -32,6 +32,10 @@ function App() {
       <Route
         path="/analytics"
         element={token ? <AnalyticsPage /> : <Navigate to="/login" replace />}
+      />
+      <Route
+        path="/upload-dataset"
+        element={token ? <UploadDatasetPage /> : <Navigate to="/login" replace />}
       />
       <Route
         path="/feedback"

@@ -7,6 +7,7 @@ import {
   Settings,
   ShieldCheck,
   Sparkles,
+  Upload,
   UserCircle2,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -37,6 +38,11 @@ function AppLayout({ title, subtitle, children }) {
       label: "Analytics",
       path: "/analytics",
       icon: BarChart3,
+    },
+    {
+      label: "Upload Dataset",
+      path: "/upload-dataset",
+      icon: Upload,
     },
     {
       label: "Feedback",
