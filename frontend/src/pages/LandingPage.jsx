@@ -735,6 +735,180 @@ function LandingPage() {
     </div>
   </div>
 </section>
+<section
+  id="analytics-preview"
+  className="mx-auto max-w-7xl px-6 py-24"
+>
+  <div className="text-center">
+    <p className="text-sm uppercase tracking-[0.24em] text-cyan-400">
+      Analytics Preview
+    </p>
+    <h3 className="mt-4 text-4xl font-semibold text-white">
+      Insight-driven analytics for smarter financial decisions
+    </h3>
+    <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-400">
+      Beyond prediction, the platform provides institution-level analytics through
+      dashboards, trend indicators, and visual summaries that help admins monitor
+      exposure and interpret risk patterns with clarity.
+    </p>
+  </div>
+
+  <div className="mt-16 grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
+    <div className="rounded-[32px] border border-white/10 bg-white/5 p-8">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className="text-sm uppercase tracking-[0.24em] text-slate-500">
+            Dashboard Metrics
+          </p>
+          <h4 className="mt-3 text-2xl font-semibold text-white">
+            Risk Distribution Overview
+          </h4>
+        </div>
+
+        <div className="rounded-full bg-cyan-500/15 px-4 py-2 text-sm font-medium text-cyan-300">
+          Live Insight
+        </div>
+      </div>
+
+      <div className="mt-10 space-y-6">
+        <div>
+          <div className="mb-2 flex items-center justify-between text-sm">
+            <span className="text-slate-300">Low Risk</span>
+            <span className="text-white">46%</span>
+          </div>
+          <div className="h-4 rounded-full bg-slate-800">
+            <div className="h-4 w-[46%] rounded-full bg-emerald-400" />
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-2 flex items-center justify-between text-sm">
+            <span className="text-slate-300">Medium Risk</span>
+            <span className="text-white">29%</span>
+          </div>
+          <div className="h-4 rounded-full bg-slate-800">
+            <div className="h-4 w-[29%] rounded-full bg-amber-400" />
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-2 flex items-center justify-between text-sm">
+            <span className="text-slate-300">High Risk</span>
+            <span className="text-white">25%</span>
+          </div>
+          <div className="h-4 rounded-full bg-slate-800">
+            <div className="h-4 w-[25%] rounded-full bg-red-400" />
+          </div>
+        </div>
+      </div>
+
+      <p className="mt-8 text-sm leading-7 text-slate-400">
+        Risk distribution helps institutions quickly understand portfolio composition
+        and identify whether exposure is concentrated in safer or more vulnerable
+        customer groups.
+      </p>
+    </div>
+
+    <div className="space-y-8">
+      <div className="rounded-[32px] border border-white/10 bg-white/5 p-8">
+        <p className="text-sm uppercase tracking-[0.24em] text-slate-500">
+          Feature Insight
+        </p>
+        <h4 className="mt-3 text-2xl font-semibold text-white">
+          What influences prediction the most
+        </h4>
+
+        <div className="mt-8 space-y-5">
+          <div>
+            <div className="mb-2 flex items-center justify-between text-sm">
+              <span className="text-slate-300">Income</span>
+              <span className="text-cyan-400">37%</span>
+            </div>
+            <div className="h-3 rounded-full bg-slate-800">
+              <div className="h-3 w-[37%] rounded-full bg-cyan-400" />
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-2 flex items-center justify-between text-sm">
+              <span className="text-slate-300">Credit Score</span>
+              <span className="text-cyan-400">29%</span>
+            </div>
+            <div className="h-3 rounded-full bg-slate-800">
+              <div className="h-3 w-[29%] rounded-full bg-cyan-400" />
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-2 flex items-center justify-between text-sm">
+              <span className="text-slate-300">Age</span>
+              <span className="text-cyan-400">21%</span>
+            </div>
+            <div className="h-3 rounded-full bg-slate-800">
+              <div className="h-3 w-[21%] rounded-full bg-cyan-400" />
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-2 flex items-center justify-between text-sm">
+              <span className="text-slate-300">Loan Amount</span>
+              <span className="text-cyan-400">13%</span>
+            </div>
+            <div className="h-3 rounded-full bg-slate-800">
+              <div className="h-3 w-[13%] rounded-full bg-cyan-400" />
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-8 text-sm leading-7 text-slate-400">
+          Feature contribution analysis helps admins interpret which variables are
+          carrying the strongest influence in model-based financial risk classification.
+        </p>
+      </div>
+
+      <div className="rounded-[32px] border border-white/10 bg-white/5 p-8">
+        <p className="text-sm uppercase tracking-[0.24em] text-slate-500">
+          Trend Monitoring
+        </p>
+        <h4 className="mt-3 text-2xl font-semibold text-white">
+          Institutional exposure trend
+        </h4>
+
+        <div className="mt-10 flex h-52 items-end gap-4">
+          <div className="flex flex-1 flex-col items-center gap-3">
+            <div className="w-full rounded-t-2xl bg-cyan-400" style={{ height: "88px" }} />
+            <span className="text-xs text-slate-400">Jan</span>
+          </div>
+          <div className="flex flex-1 flex-col items-center gap-3">
+            <div className="w-full rounded-t-2xl bg-cyan-400" style={{ height: "112px" }} />
+            <span className="text-xs text-slate-400">Feb</span>
+          </div>
+          <div className="flex flex-1 flex-col items-center gap-3">
+            <div className="w-full rounded-t-2xl bg-cyan-400" style={{ height: "104px" }} />
+            <span className="text-xs text-slate-400">Mar</span>
+          </div>
+          <div className="flex flex-1 flex-col items-center gap-3">
+            <div className="w-full rounded-t-2xl bg-cyan-400" style={{ height: "136px" }} />
+            <span className="text-xs text-slate-400">Apr</span>
+          </div>
+          <div className="flex flex-1 flex-col items-center gap-3">
+            <div className="w-full rounded-t-2xl bg-cyan-400" style={{ height: "124px" }} />
+            <span className="text-xs text-slate-400">May</span>
+          </div>
+          <div className="flex flex-1 flex-col items-center gap-3">
+            <div className="w-full rounded-t-2xl bg-cyan-400" style={{ height: "152px" }} />
+            <span className="text-xs text-slate-400">Jun</span>
+          </div>
+        </div>
+
+        <p className="mt-8 text-sm leading-7 text-slate-400">
+          Trend visibility helps admins monitor whether financial vulnerability is
+          improving or increasing over time, enabling earlier policy intervention.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
         <section
   id="faq"
   className="mx-auto max-w-7xl px-6 py-24"
