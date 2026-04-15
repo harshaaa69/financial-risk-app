@@ -33,43 +33,73 @@ function LoginPage() {
 
       navigate("/dashboard");
     } catch (error) {
-      alert("Invalid credentials");
+      alert(error.response?.data?.detail || "Invalid credentials");
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-10">
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/5 p-8">
-        <h1 className="mb-6 text-3xl font-semibold text-white">Admin Login</h1>
-
-        <form className="space-y-5" onSubmit={handleSubmit}>
-          <input
-            name="email"
-            onChange={handleChange}
-            placeholder="Email"
-            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white outline-none"
-          />
-
-          <input
-            name="password"
-            type="password"
-            onChange={handleChange}
-            placeholder="Password"
-            className="w-full rounded-2xl bg-slate-900 px-4 py-3 text-white outline-none"
-          />
-
-          <button className="w-full rounded-2xl bg-cyan-500 py-3 font-medium text-black">
-            Login
-          </button>
-        </form>
-
-        <div className="mt-4 flex items-center justify-between text-sm">
-          <Link to="/register" className="text-cyan-400">
-            Register
+    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6">
+      <div className="w-full max-w-md">
+        <div className="mb-6">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
+          >
+            ← Back to Home
           </Link>
-          <Link to="/forgot-password" className="text-slate-400 hover:text-cyan-400">
-            Forgot password?
-          </Link>
+        </div>
+
+        <div className="rounded-[32px] border border-white/10 bg-white/5 p-8">
+          <h2 className="text-3xl font-semibold text-white">Admin Login</h2>
+
+          <p className="mt-3 text-sm text-slate-400">
+            Login to access your financial risk dashboard
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <div>
+              <label className="mb-2 block text-sm text-slate-300">Email</label>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm text-slate-300">Password</label>
+              <input
+                type="password"
+                name="password"
+                value={form.password}
+                onChange={handleChange}
+                className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-2xl bg-cyan-500 py-3 font-medium text-slate-950 transition hover:bg-cyan-400"
+            >
+              Login
+            </button>
+          </form>
+
+          <p className="mt-6 text-sm text-slate-400">
+            Don't have an account?{" "}
+            <Link to="/register" className="text-cyan-400 hover:underline">
+              Register
+            </Link>
+          </p>
+
+          <p className="mt-3 text-sm text-slate-400">
+            Forgot password?{" "}
+            <Link to="/forgot-password" className="text-cyan-400 hover:underline">
+              Reset here
+            </Link>
+          </p>
         </div>
       </div>
     </div>
