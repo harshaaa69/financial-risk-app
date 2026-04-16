@@ -30,32 +30,32 @@ A full-stack web application for analyzing customer financial risk using machine
 
 ## Project Structure
 
-financial-risk-app/
-├── backend/
-│   ├── app/
-│   │   ├── core/
-│   │   ├── ml/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   ├── database.py
-│   │   └── main.py
-│   ├── uploads/
-│   ├── financial_risk.db
-│   └── requirements.txt
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── index.html
-│   └── package.json
-└── README.md
+    financial-risk-app/
+    ├── backend/
+    │   ├── app/
+    │   │   ├── core/
+    │   │   ├── ml/
+    │   │   ├── models/
+    │   │   ├── routes/
+    │   │   ├── schemas/
+    │   │   ├── services/
+    │   │   ├── database.py
+    │   │   └── main.py
+    │   ├── uploads/
+    │   ├── financial_risk.db
+    │   └── requirements.txt
+    ├── frontend/
+    │   ├── public/
+    │   ├── src/
+    │   │   ├── api/
+    │   │   ├── components/
+    │   │   ├── context/
+    │   │   ├── pages/
+    │   │   ├── App.jsx
+    │   │   └── main.jsx
+    │   ├── index.html
+    │   └── package.json
+    └── README.md
 
 ---
 
