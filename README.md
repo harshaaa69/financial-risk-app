@@ -28,7 +28,7 @@ A full-stack web application for analyzing customer financial risk using machine
 
 ---
 
-## Project Structure
+## Project Structure (initial)
 
     financial-risk-app/
     ├── backend/
@@ -55,6 +55,92 @@ A full-stack web application for analyzing customer financial risk using machine
     │   │   └── main.jsx
     │   ├── index.html
     │   └── package.json
+    └── README.md
+
+---
+
+## Project Structure (final)
+
+    financial-risk-app/
+    ├── backend/
+    │   ├── app/
+    │   │   ├── core/
+    │   │   │   ├── __init__.py
+    │   │   │   └── security.py
+    │   │   │
+    │   │   ├── ml/
+    │   │   │   ├── model.pkl
+    │   │   │   ├── preprocessor.pkl
+    │   │   │   └── train_model.py
+    │   │   │
+    │   │   ├── models/
+    │   │   │   ├── __init__.py
+    │   │   │   └── admin.py
+    │   │   │
+    │   │   ├── routes/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── analytics.py
+    │   │   │   ├── auth.py
+    │   │   │   ├── predict.py
+    │   │   │   └── upload.py
+    │   │   │
+    │   │   ├── schemas/
+    │   │   │   ├── __init__.py
+    │   │   │   └── auth.py
+    │   │   │
+    │   │   ├── services/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── auth_service.py
+    │   │   │   └── data_loader.py
+    │   │   │
+    │   │   ├── __init__.py
+    │   │   ├── database.py
+    │   │   └── main.py
+    │   │
+    │   ├── uploads/
+    │   │
+    │   ├── venv/
+    │   ├── financial_risk.db
+    │   └── requirements.txt
+    │
+    ├── frontend/
+    │   ├── public/
+    │   │
+    │   ├── src/
+    │   │   ├── api/
+    │   │   │   └── client.js
+    │   │   │
+    │   │   ├── components/
+    │   │   │   └── layout/
+    │   │   │       └── AppLayout.jsx
+    │   │   │
+    │   │   ├── context/
+    │   │   │   └── AuthContext.jsx
+    │   │   │
+    │   │   ├── pages/
+    │   │   │   ├── AnalyticsPage.jsx
+    │   │   │   ├── DashboardPage.jsx
+    │   │   │   ├── FeedbackPage.jsx
+    │   │   │   ├── ForgotPasswordPage.jsx
+    │   │   │   ├── LandingPage.jsx
+    │   │   │   ├── LoginPage.jsx
+    │   │   │   ├── PredictPage.jsx
+    │   │   │   ├── ProfilePage.jsx
+    │   │   │   ├── RegisterPage.jsx
+    │   │   │   └── UploadDatasetPage.jsx
+    │   │   │
+    │   │   ├── App.jsx
+    │   │   ├── index.css
+    │   │   └── main.jsx
+    │   │
+    │   ├── .gitignore
+    │   ├── eslint.config.js
+    │   ├── index.html
+    │   ├── package-lock.json
+    │   ├── package.json
+    │   └── vite.config.js
+    │
+    ├── .gitignore
     └── README.md
 
 ---
