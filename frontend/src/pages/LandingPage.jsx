@@ -562,7 +562,7 @@ function LandingPage() {
                   Continuous Feedback
                 </h4>
                 <p className="mt-3 text-sm leading-7 text-slate-400">
-                  Admins can submit feedback to improve usability, refine workflows,
+                  Admins can submit feedback to improve usability, refine workflows
                   and support future model and platform enhancements.
                 </p>
               </div>
@@ -591,7 +591,7 @@ function LandingPage() {
     <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-400">
       The platform allows admins to enter customer financial attributes, run
       machine learning predictions instantly and understand why the model
-      classified a profile as low, medium, or high risk.
+      classified a profile as low, medium or high risk.
     </p>
   </div>
 
@@ -748,7 +748,7 @@ function LandingPage() {
     </h3>
     <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-400">
       Beyond prediction, the platform provides institution-level analytics through
-      dashboards, trend indicators, and visual summaries that help admins monitor
+      dashboards, trend indicators and visual summaries that help admins monitor
       exposure and interpret risk patterns with clarity.
     </p>
   </div>

@@ -166,7 +166,7 @@ function DashboardPage() {
             <p className="mt-2 text-sm text-slate-400 break-all">{adminEmail}</p>
 
             <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-400">
-              Your account is active, but no dataset is currently available for this admin workspace. Upload a CSV file to activate dashboard metrics, analytics, and data-driven prediction workflows.
+              Your account is active, but no dataset is currently available for this admin workspace. Upload a CSV file to activate dashboard metrics, analytics and data-driven prediction workflows.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -239,7 +239,7 @@ function DashboardPage() {
           <p className="mt-2 text-sm text-slate-400 break-all">{adminEmail}</p>
 
           <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-400">
-            Use this workspace to monitor model-driven financial risk assessment, check current portfolio health, and review how the institution is exposed across low, medium, and high-risk categories.
+            Use this workspace to monitor model-driven financial risk assessment, check current portfolio health and review how the institution is exposed across low, medium and high-risk categories.
           </p>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">

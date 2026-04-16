@@ -11,7 +11,6 @@ base_dir = Path(__file__).resolve().parent
 model_path = base_dir / "model.pkl"
 preprocessor_path = base_dir / "preprocessor.pkl"
 
-# realistic dataset
 data = pd.DataFrame({
     "income": [20000, 50000, 70000, 30000, 90000, 40000, 100000, 25000, 80000, 35000],
     "loan": [15000, 20000, 10000, 25000, 20000, 30000, 15000, 18000, 12000, 28000],

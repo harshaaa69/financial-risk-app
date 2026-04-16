@@ -55,7 +55,7 @@ function FeedbackPage() {
   return (
     <AppLayout
       title="Feedback Center"
-      subtitle="Share platform feedback, improvement suggestions, usability issues, or dashboard experience notes from your admin workspace."
+      subtitle="Share platform feedback, improvement suggestions, usability issues or dashboard experience notes from your admin workspace."
     >
       <section className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
         <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
@@ -72,7 +72,7 @@ function FeedbackPage() {
           </div>
 
           <p className="mt-5 text-sm leading-7 text-slate-400">
-            Your feedback helps improve prediction quality, dashboard usability, analytics interpretation, and overall banking workflow experience for the admin portal.
+            Your feedback helps improve prediction quality, dashboard usability, analytics interpretation and overall banking workflow experience for the admin portal.
           </p>
 
           <div className="mt-6 rounded-3xl border border-white/10 bg-slate-900/70 p-5">
@@ -163,21 +163,21 @@ function FeedbackPage() {
               <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-5">
                 <p className="text-lg font-medium text-white">Be Specific</p>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Mention which page, feature, or workflow you are referring to so future changes can be more accurate.
+                  Mention which page, feature or workflow you are referring to so future changes can be more accurate.
                 </p>
               </div>
 
               <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-5">
                 <p className="text-lg font-medium text-white">Describe the Impact</p>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Explain how the issue affects decision making, prediction understanding, or dashboard usability.
+                  Explain how the issue affects decision making, prediction understanding or dashboard usability.
                 </p>
               </div>
 
               <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-5">
                 <p className="text-lg font-medium text-white">Suggest Improvements</p>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Useful feedback often includes an idea for how charts, forms, or risk explanations could be clearer.
+                  Useful feedback often includes an idea for how charts, forms or risk explanations could be clearer.
                 </p>
               </div>
             </div>

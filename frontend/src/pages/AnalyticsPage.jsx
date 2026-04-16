@@ -337,7 +337,7 @@ function AnalyticsPage() {
           </div>
 
           <p className="mt-8 text-sm leading-7 text-slate-400">
-            These indicators compare income strength, credit quality, and current exposure level using simple visual measures.
+            These indicators compare income strength, credit quality and current exposure level using simple visual measures.
           </p>
         </div>
       </section>
