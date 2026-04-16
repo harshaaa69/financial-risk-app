@@ -2,6 +2,18 @@ import { useEffect, useMemo, useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
 import API from "../api/client";
 
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+} from "recharts";
+
 function AnalyticsPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -127,6 +139,11 @@ function AnalyticsPage() {
       customerMixBars,
       comparisonBars,
       performanceBars,
+      chartData: [
+  { name: "Low", value: low },
+  { name: "Medium", value: medium },
+  { name: "High", value: high },
+],
     };
   }, [data]);
 
@@ -363,6 +380,41 @@ function AnalyticsPage() {
           </div>
         </div>
       </section>
+      <section className="mt-8 grid gap-6 xl:grid-cols-2">
+
+  <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
+    <h3 className="text-2xl font-semibold text-white">Bar Chart</h3>
+
+    <div className="mt-8 h-[300px]">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={analytics.chartData}>
+          <XAxis dataKey="name" stroke="#94a3b8" />
+          <YAxis stroke="#94a3b8" />
+          <Tooltip />
+          <Bar dataKey="value" fill="#22c55e" />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  </div>
+
+  <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
+    <h3 className="text-2xl font-semibold text-white">Pie Chart</h3>
+
+    <div className="mt-8 h-[300px] flex items-center justify-center">
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart>
+          <Pie data={analytics.chartData} dataKey="value" outerRadius={100} label>
+            <Cell fill="#22c55e" />
+            <Cell fill="#facc15" />
+            <Cell fill="#f43f5e" />
+          </Pie>
+          <Tooltip />
+        </PieChart>
+      </ResponsiveContainer>
+    </div>
+  </div>
+
+</section>
     </AppLayout>
   );
 }
